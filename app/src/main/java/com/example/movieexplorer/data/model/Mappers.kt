@@ -1,5 +1,5 @@
 package com.example.movieexplorer.data.model
-
+// transform modelele brute din API în modele curate pentru aplicație
 fun MovieDto.toMovie(): Movie {
     return Movie(
         imdbID = imdbID,

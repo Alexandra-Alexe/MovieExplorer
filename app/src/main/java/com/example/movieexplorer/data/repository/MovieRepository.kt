@@ -9,9 +9,9 @@ import com.example.movieexplorer.data.model.toMovieDetails
 import com.example.movieexplorer.data.remote.RetrofitInstance
 
 class MovieRepository(
-    private val favoriteMovieDao: FavoriteMovieDao
+    private val favoriteMovieDao: FavoriteMovieDao // baza de date locala
 ) {
-    private val api = RetrofitInstance.api
+    private val api = RetrofitInstance.api // API ul prin Retrofit
 
     suspend fun searchMovies(query: String, apiKey: String): Result<List<Movie>> {
         return try {
@@ -61,6 +61,7 @@ class MovieRepository(
         favoriteMovieDao.deleteById(imdbID.trim())
     }
 
+    // operații care pot dura- deci nu vreau ca app sa blocheze interfata
     suspend fun isFavorite(imdbID: String): Boolean {
         return favoriteMovieDao.isFavorite(imdbID.trim())
     }

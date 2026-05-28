@@ -99,7 +99,7 @@ class MovieViewModel(
     }
 
     fun toggleFavoriteFromDetails(movieDetails: MovieDetails) {
-        viewModelScope.launch {
+        viewModelScope.launch { // LAUNCH PT A NU BLOCA APP
             val isFavorite = repository.isFavorite(movieDetails.imdbID)
 
             val movie = Movie(

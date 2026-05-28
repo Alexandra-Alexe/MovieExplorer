@@ -100,9 +100,59 @@ Navigarea este implementată folosind Navigation Compose.
 
 # 🏗️ Arhitectură
 
-Aplicația folosește arhitectura:
+Aplicația folosește arhitectura **MVVM + Repository Pattern**.
 
-## MVVM + Repository Pattern
+## Ce înseamnă MVVM?
+
+MVVM vine de la:
+
+```text
+Model - View - ViewModel
+```
+
+În această aplicație:
+
+- **Model** reprezintă clasele de date ale aplicației, precum `Movie`, `MovieDetails`, `MovieDto`, `MovieDetailsDto` și `FavoriteMovieEntity`.
+- **View** reprezintă ecranele aplicației realizate cu Jetpack Compose: `SearchScreen`, `DetailsScreen` și `FavoritesScreen`.
+- **ViewModel** este clasa `MovieViewModel`, care gestionează starea aplicației și logica dintre interfață și date.
+
+## Fluxul aplicației
+
+```text
+UI / Screens
+     ↓
+MovieViewModel
+     ↓
+MovieRepository
+     ↓
+API OMDb / Room Database
+```
+
+Rezultatul se întoarce apoi înapoi către interfață:
+
+```text
+API OMDb / Room Database
+     ↓
+MovieRepository
+     ↓
+MovieViewModel
+     ↓
+UI / Screens
+```
+
+## Repository Pattern
+
+Repository Pattern este folosit pentru a separa logica aplicației de sursele de date.
+
+În proiect, `MovieRepository` este responsabil pentru:
+- căutarea filmelor în OMDb API
+- încărcarea detaliilor unui film
+- salvarea filmelor favorite în Room Database
+- citirea filmelor favorite din baza locală
+- ștergerea filmelor din favorite
+
+Astfel, ecranele aplicației nu comunică direct cu API-ul sau cu baza de date. Ele comunică doar cu `MovieViewModel`, iar `MovieViewModel` comunică mai departe cu `MovieRepository`.
+
 
 Structură proiect:
 
@@ -118,12 +168,6 @@ ui/
 └── theme/
 
 viewmodel/
-```
-
-Flux aplicație :
-
-```text
-UI → ViewModel → Repository → API / Database
 ```
 
 ---

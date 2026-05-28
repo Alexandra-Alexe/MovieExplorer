@@ -8,6 +8,7 @@ import androidx.room.Query
 @Dao
 interface FavoriteMovieDao {
 
+    // definire operațiile pe baza de date
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(movie: FavoriteMovieEntity)
 

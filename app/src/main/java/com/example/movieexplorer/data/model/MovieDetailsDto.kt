@@ -1,7 +1,7 @@
 package com.example.movieexplorer.data.model
 
 import com.google.gson.annotations.SerializedName
-
+// data transfer obj cu date brute de la API
 data class MovieDetailsDto(
     @SerializedName("imdbID")
     val imdbID: String,

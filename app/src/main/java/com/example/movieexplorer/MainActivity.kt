@@ -24,9 +24,9 @@ class MainActivity : ComponentActivity() {
             favoriteMovieDao = database.favoriteMovieDao()
         )
 
-        val factory = MovieViewModelFactory(repository)
+        val factory = MovieViewModelFactory(repository) // Creez factory ul care știe să construiască MovieViewModel cu repository-ul.
 
-        setContent {
+        setContent { // setare tema, pornire navigare
             MovieExplorerTheme {
                 AppNavGraph(movieViewModelFactory = factory)
             }
