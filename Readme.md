@@ -120,7 +120,7 @@ ui/
 viewmodel/
 ```
 
-Flux aplicație:
+Flux aplicație :
 
 ```text
 UI → ViewModel → Repository → API / Database
